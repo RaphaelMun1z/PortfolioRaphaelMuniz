@@ -4,9 +4,9 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Raphael Muniz | Desenvolvedor Full Stack</title>
-		<!-- Importação de Fontes e Ícones -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
 			rel="stylesheet"
@@ -15,7 +15,47 @@
 			rel="stylesheet"
 			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+		/>
+		<!-- Swiper CSS -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+		/>
 		<link rel="stylesheet" href="style.css" />
+		<style>
+			/* Estilos específicos para o Slider nos Cards */
+			.project-card {
+				padding: 0 !important; /* Remove padding original para o slider tocar as bordas */
+				overflow: hidden;
+			}
+			.swiper {
+				width: 100%;
+				height: 200px;
+				border-radius: 12px 12px 0 0;
+			}
+			.swiper-slide img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			.project-content {
+				padding: 1.5rem; /* Adiciona espaçamento interno apenas no conteúdo de texto */
+			}
+			/* Ajuste dos botões de navegação do Swiper para ficarem menores */
+			.swiper-button-next,
+			.swiper-button-prev {
+				color: #fff;
+				transform: scale(0.5);
+				text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+			}
+			.swiper-pagination-bullet-active {
+				background-color: #fff;
+			}
+		</style>
 	</head>
 	<body>
 		<header>
@@ -26,7 +66,9 @@
 					width: 100%;
 				"
 			>
-				<div class="logo">RM.</div>
+				<div class="logo">
+					<img src="rm-logo-branco.png" alt="Logo" />
+				</div>
 				<div class="nav-links">
 					<a href="#home" class="active">Início</a>
 					<a href="#about">Sobre</a>
@@ -74,6 +116,12 @@
 			<div class="reveal">
 				<h2 class="section-title"><span>Projetos Recentes</span></h2>
 				<div class="projects-grid" id="projects-container"></div>
+
+				<div style="text-align: center; margin-top: 2rem">
+					<a href="projetos.html" class="btn"
+						>Ver todos os projetos</a
+					>
+				</div>
 			</div>
 		</section>
 
@@ -85,13 +133,16 @@
 			</div>
 		</footer>
 
+		<!-- Swiper JS -->
+		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
 		<script>
 			const portfolioData = {
 				meta: {
 					title: "Raphael Muniz | Desenvolvedor Full Stack",
 				},
 				hero: {
-					greeting: "Olá, eu sou",
+					greeting: "Olá, me chamo",
 					name: "Raphael Muniz",
 					description:
 						"Desenvolvedor de Software Full Stack focado em sistemas escaláveis, arquitetura limpa e tecnologia de ponta.",
@@ -128,67 +179,125 @@
 					],
 				},
 				stack: [
-					{ name: "Java", icon: "fa-brands fa-java", color: "" },
 					{
-						name: "Spring Boot",
-						icon: "fa-solid fa-leaf",
-						color: "var(--spring-green)",
+						icon: "devicon-java-plain-wordmark",
+						color: "#007396",
 					},
-					{ name: "Python", icon: "fa-brands fa-python", color: "" },
 					{
-						name: "Angular",
-						icon: "fa-brands fa-angular",
-						color: "",
+						icon: "devicon-spring-original-wordmark",
+						color: "#6DB33F",
 					},
-					{ name: "JavaScript", icon: "fa-brands fa-js", color: "" },
 					{
-						name: "HTML5",
-						icon: "fa-brands fa-html5",
-						color: "#e34f26",
+						icon: "devicon-angular-plain-wordmark",
+						color: "#DD0031",
 					},
-					{ name: "Docker", icon: "fa-brands fa-docker", color: "" },
-					{ name: "Git", icon: "fa-brands fa-git-alt", color: "" },
+					{
+						icon: "devicon-postgresql-plain-wordmark",
+						color: "#336791",
+					},
+					{
+						icon: "devicon-mysql-plain-wordmark",
+						color: "#4479A1",
+					},
+					{
+						icon: "devicon-typescript-plain",
+						color: "#3178C6",
+					},
+					{
+						icon: "devicon-nodejs-plain-wordmark",
+						color: "#339933",
+					},
+					{
+						icon: "devicon-html5-plain-wordmark",
+						color: "#E34F26",
+					},
+					{
+						icon: "devicon-css3-plain-wordmark",
+						color: "#1572B6",
+					},
+					{
+						icon: "devicon-docker-plain-wordmark",
+						color: "#2496ED",
+					},
+					{
+						icon: "devicon-git-plain-wordmark",
+						color: "#F05032",
+					},
 				],
 				projects: [
 					{
-						title: "Spring Dealership",
+						title: "Ecommerce NITOR",
 						description:
-							"Sistema completo para concessionárias, focado em backend robusto.",
-						tags: ["Java", "Spring Boot", "API"],
-						icon: "fa-solid fa-car",
+							"Uma plataforma full-stack que une design limpo, alta performance e uma experiência de compra focada no essencial.",
+						tags: [
+							"Java",
+							"Spring",
+							"Angular",
+							"Typescript",
+							"PostgreSQL",
+						],
+						images: [
+							"imagens/nitor01.png",
+							"imagens/nitor02.png",
+							"imagens/nitor03.png",
+							"imagens/nitor04.png",
+						],
 						links: [
 							{
-								text: "Ver Código",
-								url: "https://github.com/RaphaelMun1z",
-								icon: "fa-solid fa-arrow-right",
+								text: "Ver Código (Frontend)",
+								url: "https://github.com/RaphaelMun1z/Angular-Ecommerce-NITOR",
+								icon: "fa-solid fa-code",
+							},
+							{
+								text: "Ver Código (Backend)",
+								url: "https://github.com/RaphaelMun1z/Spring-ecommerce",
+								icon: "fa-solid fa-code",
+							},
+							{
+								text: "Ver Projeto",
+								url: "https://raphaelmun1z.github.io/Angular-Ecommerce-NITOR/inicio",
+								icon: "fa-solid fa-eye",
 							},
 						],
 					},
 					{
-						title: "Angular Portfolio",
+						title: "Concessionária",
 						description:
-							"Aplicação Single Page para apresentação profissional moderna.",
+							"Landing page de uma concessionária fictícia, focada em design moderno e responsivo.",
 						tags: ["Angular", "TypeScript"],
-						icon: "fa-solid fa-laptop-code",
+						images: ["imagens/em_breve.png"],
 						links: [
 							{
-								text: "Live Demo",
-								url: "https://raphaelmun1z.github.io/Angular-Portfolio/",
-								icon: "fa-solid fa-arrow-right",
+								text: "Ver Código (Frontend)",
+								url: "https://github.com/RaphaelMun1z/Angular-Concessionaria",
+								icon: "fa-solid fa-code",
 							},
 						],
 					},
 					{
-						title: "Automação & Robótica",
+						title: "ChatGepeteco",
 						description:
-							"Projetos acadêmicos focados em integração hardware-software.",
-						tags: ["Robótica", "C++"],
-						icon: "fa-solid fa-microchip",
+							"Inteligência Artificial com o modelo Gemma3 da Google",
+						tags: [
+							"Java",
+							"Spring",
+							"Angular",
+							"Typescript",
+							"PostgreSQL",
+							"Google Gemma3",
+							"Ollama",
+						],
+						images: ["imagens/em_breve.png"],
 						links: [
 							{
-								text: "Saiba Mais",
-								url: "#",
-								icon: "fa-solid fa-arrow-right",
+								text: "Ver Código (Backend)",
+								url: "https://github.com/RaphaelMun1z/Spring-ChatGepeteco",
+								icon: "fa-solid fa-code",
+							},
+							{
+								text: "Ver Código (Frontend)",
+								url: "https://github.com/RaphaelMun1z/Angular-ChatGepeteco",
+								icon: "fa-solid fa-code",
 							},
 						],
 					},
@@ -202,17 +311,17 @@
 						},
 						{
 							name: "LinkedIn",
-							url: "https://linkedin.com",
+							url: "https://www.linkedin.com/in/raphael-muniz-7119911a2/",
 							icon: "fa-brands fa-linkedin-in",
 						},
 						{
 							name: "Email",
-							url: "mailto:contato@exemplo.com",
+							url: "mailto:raphaelmunizvarela@gmail.com",
 							icon: "fa-solid fa-envelope",
 						},
 					],
 					copyright:
-						"© 2024 Raphael Muniz. Desenvolvido com Clean Code e Paixão.",
+						"© 2026 Raphael Muniz. Todos os direitos reservados.",
 				},
 			};
 
@@ -221,10 +330,10 @@
 
 				const heroContainer = document.getElementById("hero-container");
 				heroContainer.innerHTML = `
-                <h1>${portfolioData.hero.greeting} <br /><span>${portfolioData.hero.name}</span></h1>
-                <p>${portfolioData.hero.description}</p>
-                <a href="${portfolioData.hero.ctaLink}" class="btn">${portfolioData.hero.ctaText}</a>
-            `;
+			             <h1>${portfolioData.hero.greeting} <br /><span>${portfolioData.hero.name}</span></h1>
+			             <p>${portfolioData.hero.description}</p>
+			             <a href="${portfolioData.hero.ctaLink}" class="btn">${portfolioData.hero.ctaText}</a>
+			         `;
 
 				const aboutTextContainer = document.getElementById(
 					"about-text-container",
@@ -239,12 +348,12 @@
 				aboutStatsContainer.innerHTML = portfolioData.about.stats
 					.map(
 						(stat) => `
-                <div class="stat-card">
-                    <i class="${stat.icon}"></i>
-                    <h4>${stat.title}</h4>
-                    <p>${stat.text}</p>
-                </div>
-            `,
+			             <div class="stat-card">
+			                 <i class="${stat.icon}"></i>
+			                 <h4>${stat.title}</h4>
+			                 <p>${stat.text}</p>
+			             </div>
+			         `,
 					)
 					.join("");
 
@@ -253,11 +362,10 @@
 				stackContainer.innerHTML = portfolioData.stack
 					.map(
 						(tech) => `
-                <div class="tech-item">
-                    <i class="${tech.icon}" style="${tech.color ? "color:" + tech.color : ""}"></i>
-                    <span class="tech-name">${tech.name}</span>
-                </div>
-            `,
+			             <div class="tech-item">
+			                 <i class="${tech.icon}" style="${tech.color ? "color:" + tech.color : ""}"></i>
+			             </div>
+			         `,
 					)
 					.join("");
 
@@ -265,31 +373,47 @@
 					document.getElementById("projects-container");
 				projectsContainer.innerHTML = portfolioData.projects
 					.map(
-						(project) => `
-                <div class="project-card">
-                    <div class="project-img">
-                        <i class="${project.icon}"></i>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-tags">
-                            ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
-                        </div>
-                        <h3>${project.title}</h3>
-                        <p>${project.description}</p>
-                        <div class="project-links">
-                            ${project.links
-								.map(
-									(link) => `
-                                <a href="${link.url}" target="_blank">
-                                    ${link.text} <i class="${link.icon}"></i>
-                                </a>
-                            `,
-								)
-								.join("")}
-                        </div>
-                    </div>
-                </div>
-            `,
+						(project, index) => `
+			             <div class="project-card">
+			                 <!-- Slider Container -->
+			                 <div class="swiper project-swiper-${index}">
+			                     <div class="swiper-wrapper">
+			                         ${project.images
+											.map(
+												(img) => `
+			                             <div class="swiper-slide">
+			                                 <img src="${img}" alt="${project.title}" loading="lazy" />
+			                             </div>
+			                         `,
+											)
+											.join("")}
+			                     </div>
+			                     <!-- Paginação e Navegação -->
+			                     <div class="swiper-pagination"></div>
+			                     <div class="swiper-button-prev"></div>
+			                     <div class="swiper-button-next"></div>
+			                 </div>
+
+			                 <div class="project-content">
+			                     <div class="project-tags">
+			                         ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+			                     </div>
+			                     <h3>${project.title}</h3>
+			                     <p>${project.description}</p>
+			                     <div class="project-links">
+			                         ${project.links
+											.map(
+												(link) => `
+			                             <a href="${link.url}" target="_blank">
+			                                 ${link.text} <i class="${link.icon}"></i>
+			                             </a>
+			                         `,
+											)
+											.join("")}
+			                     </div>
+			                 </div>
+			             </div>
+			         `,
 					)
 					.join("");
 
@@ -299,15 +423,36 @@
 				socialContainer.innerHTML = portfolioData.contact.social
 					.map(
 						(social) => `
-                <a href="${social.url}" target="_blank" title="${social.name}">
-                    <i class="${social.icon}"></i>
-                </a>
-            `,
+			             <a href="${social.url}" target="_blank" title="${social.name}">
+			                 <i class="${social.icon}"></i>
+			             </a>
+			         `,
 					)
 					.join("");
 
 				document.getElementById("footer-copy").innerText =
 					portfolioData.contact.copyright;
+
+				// Inicializar Swiper para cada projeto
+				portfolioData.projects.forEach((_, index) => {
+					new Swiper(`.project-swiper-${index}`, {
+						loop: true,
+						// Adicionando Autoplay
+						autoplay: {
+							delay: 3000, // 3 segundos
+							disableOnInteraction: false, // Continua rodando após interação
+						},
+						pagination: {
+							el: ".swiper-pagination",
+							clickable: true,
+						},
+						navigation: {
+							nextEl: ".swiper-button-next",
+							prevEl: ".swiper-button-prev",
+						},
+						effect: "slide",
+					});
+				});
 			}
 
 			document.addEventListener("DOMContentLoaded", () => {

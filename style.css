@@ -82,6 +82,10 @@ nav {
 	-webkit-text-fill-color: transparent;
 }
 
+.logo img {
+	width: 100px;
+}
+
 .nav-links {
 	display: flex;
 	gap: 2rem;
@@ -259,14 +263,13 @@ section {
 
 .tech-item {
 	background: var(--bg-secondary);
-	padding: 1.5rem;
+	padding: 2rem;
 	border-radius: 12px;
 	transition: 0.3s;
 	border: 1px solid var(--glass-border);
 	display: flex;
-	flex-direction: column;
+	justify-content: center;
 	align-items: center;
-	gap: 0.5rem;
 }
 
 .tech-item:hover {
@@ -276,12 +279,8 @@ section {
 }
 
 .tech-item i {
-	font-size: 2.5rem;
-}
-
-.tech-name {
-	font-size: 0.9rem;
-	font-weight: 500;
+	font-size: 3rem;
+	color: inherit;
 }
 
 .fa-angular {
@@ -367,17 +366,35 @@ section {
 
 .project-links {
 	display: flex;
-	gap: 1rem;
+	gap: 0.75rem; 
+	flex-wrap: wrap;
+	margin-top: 1rem;
 }
 
 .project-links a {
-	font-size: 0.9rem;
-	font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex: 1 1 auto;
 }
 
 .project-links a:hover {
-	color: #a855f7;
-	text-decoration: underline;
+    color: #fff;
+    background: rgba(168, 85, 247, 0.15);
+    border-color: #a855f7;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
 }
 
 footer {
@@ -421,17 +438,28 @@ footer {
 	.hero-content h1 {
 		font-size: 2.5rem;
 	}
+
 	.about-container {
 		grid-template-columns: 1fr;
 	}
+
 	.nav-links {
 		display: none;
 	}
+
+	.hero {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		min-height: 100vh;
+		padding-top: 0;
+	}
+
 	section {
 		padding: 5rem 5%;
-		justify-content: flex-start;
-		padding-top: 6rem;
 	}
+
 	.tech-grid {
 		grid-template-columns: repeat(3, 1fr);
 	}

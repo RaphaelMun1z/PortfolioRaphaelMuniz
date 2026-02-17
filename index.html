@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-br">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Raphael Muniz | Desenvolvedor Full Stack</title>
+		<!-- Importação de Fontes e Ícones -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<nav
+				style="
+					display: flex;
+					justify-content: space-between;
+					width: 100%;
+				"
+			>
+				<div class="logo">RM.</div>
+				<div class="nav-links">
+					<a href="#home" class="active">Início</a>
+					<a href="#about">Sobre</a>
+					<a href="#stack">Stack</a>
+					<a href="#projects">Projetos</a>
+					<a href="#contact">Contato</a>
+				</div>
+			</nav>
+		</header>
+
+		<section id="home" class="hero" data-index="0">
+			<div class="hero-content" id="hero-container"></div>
+			<a
+				href="#about"
+				class="scroll-down"
+				style="
+					margin-top: auto;
+					align-self: center;
+					font-size: 1.5rem;
+					animation: bounce 2s infinite;
+				"
+			>
+				<i class="fa-solid fa-arrow-down"></i>
+			</a>
+		</section>
+
+		<section id="about" data-index="1">
+			<div class="reveal">
+				<h2 class="section-title"><span>Sobre Mim</span></h2>
+				<div class="about-container">
+					<div class="about-text" id="about-text-container"></div>
+					<div class="about-stats" id="about-stats-container"></div>
+				</div>
+			</div>
+		</section>
+
+		<section id="stack" data-index="2">
+			<div class="reveal">
+				<h2 class="section-title"><span>Tech Stack</span></h2>
+				<div class="tech-grid" id="stack-container"></div>
+			</div>
+		</section>
+
+		<section id="projects" data-index="3">
+			<div class="reveal">
+				<h2 class="section-title"><span>Projetos Recentes</span></h2>
+				<div class="projects-grid" id="projects-container"></div>
+			</div>
+		</section>
+
+		<footer id="contact" data-index="4">
+			<div class="reveal">
+				<h2 class="section-title"><span>Contato</span></h2>
+				<div class="social-links" id="social-links-container"></div>
+				<p id="footer-copy"></p>
+			</div>
+		</footer>
+
+		<script>
+			const portfolioData = {
+				meta: {
+					title: "Raphael Muniz | Desenvolvedor Full Stack",
+				},
+				hero: {
+					greeting: "Olá, eu sou",
+					name: "Raphael Muniz",
+					description:
+						"Desenvolvedor de Software Full Stack focado em sistemas escaláveis, arquitetura limpa e tecnologia de ponta.",
+					ctaText: "Ver Projetos",
+					ctaLink: "#projects",
+				},
+				about: {
+					paragraphs: [
+						"Sou desenvolvedor de software Full Stack com forte atuação em <strong>Backend</strong>, focado no desenvolvimento de sistemas bem arquitetados e orientados a boas práticas de engenharia de software (SOLID, Clean Code).",
+						"Atualmente sou estudante de Sistemas de Informação. Meu principal interesse profissional está na área de engenharia de software, com atuação secundária em testes de software e robótica.",
+						"Possuo experiência com aplicações web modernas, APIs RESTful e tenho um perfil autodidata orientado ao aprendizado contínuo.",
+					],
+					stats: [
+						{
+							icon: "fa-solid fa-code",
+							title: "Foco",
+							text: "Web & API",
+						},
+						{
+							icon: "fa-solid fa-layer-group",
+							title: "Arquitetura",
+							text: "Microserviços",
+						},
+						{
+							icon: "fa-solid fa-robot",
+							title: "Extra",
+							text: "Robótica",
+						},
+						{
+							icon: "fa-solid fa-infinity",
+							title: "DevOps",
+							text: "CI/CD",
+						},
+					],
+				},
+				stack: [
+					{ name: "Java", icon: "fa-brands fa-java", color: "" },
+					{
+						name: "Spring Boot",
+						icon: "fa-solid fa-leaf",
+						color: "var(--spring-green)",
+					},
+					{ name: "Python", icon: "fa-brands fa-python", color: "" },
+					{
+						name: "Angular",
+						icon: "fa-brands fa-angular",
+						color: "",
+					},
+					{ name: "JavaScript", icon: "fa-brands fa-js", color: "" },
+					{
+						name: "HTML5",
+						icon: "fa-brands fa-html5",
+						color: "#e34f26",
+					},
+					{ name: "Docker", icon: "fa-brands fa-docker", color: "" },
+					{ name: "Git", icon: "fa-brands fa-git-alt", color: "" },
+				],
+				projects: [
+					{
+						title: "Spring Dealership",
+						description:
+							"Sistema completo para concessionárias, focado em backend robusto.",
+						tags: ["Java", "Spring Boot", "API"],
+						icon: "fa-solid fa-car",
+						links: [
+							{
+								text: "Ver Código",
+								url: "https://github.com/RaphaelMun1z",
+								icon: "fa-solid fa-arrow-right",
+							},
+						],
+					},
+					{
+						title: "Angular Portfolio",
+						description:
+							"Aplicação Single Page para apresentação profissional moderna.",
+						tags: ["Angular", "TypeScript"],
+						icon: "fa-solid fa-laptop-code",
+						links: [
+							{
+								text: "Live Demo",
+								url: "https://raphaelmun1z.github.io/Angular-Portfolio/",
+								icon: "fa-solid fa-arrow-right",
+							},
+						],
+					},
+					{
+						title: "Automação & Robótica",
+						description:
+							"Projetos acadêmicos focados em integração hardware-software.",
+						tags: ["Robótica", "C++"],
+						icon: "fa-solid fa-microchip",
+						links: [
+							{
+								text: "Saiba Mais",
+								url: "#",
+								icon: "fa-solid fa-arrow-right",
+							},
+						],
+					},
+				],
+				contact: {
+					social: [
+						{
+							name: "GitHub",
+							url: "https://github.com/RaphaelMun1z",
+							icon: "fa-brands fa-github",
+						},
+						{
+							name: "LinkedIn",
+							url: "https://linkedin.com",
+							icon: "fa-brands fa-linkedin-in",
+						},
+						{
+							name: "Email",
+							url: "mailto:contato@exemplo.com",
+							icon: "fa-solid fa-envelope",
+						},
+					],
+					copyright:
+						"© 2024 Raphael Muniz. Desenvolvido com Clean Code e Paixão.",
+				},
+			};
+
+			function renderPortfolio() {
+				document.title = portfolioData.meta.title;
+
+				const heroContainer = document.getElementById("hero-container");
+				heroContainer.innerHTML = `
+                <h1>${portfolioData.hero.greeting} <br /><span>${portfolioData.hero.name}</span></h1>
+                <p>${portfolioData.hero.description}</p>
+                <a href="${portfolioData.hero.ctaLink}" class="btn">${portfolioData.hero.ctaText}</a>
+            `;
+
+				const aboutTextContainer = document.getElementById(
+					"about-text-container",
+				);
+				aboutTextContainer.innerHTML = portfolioData.about.paragraphs
+					.map((p) => `<p>${p}</p>`)
+					.join("");
+
+				const aboutStatsContainer = document.getElementById(
+					"about-stats-container",
+				);
+				aboutStatsContainer.innerHTML = portfolioData.about.stats
+					.map(
+						(stat) => `
+                <div class="stat-card">
+                    <i class="${stat.icon}"></i>
+                    <h4>${stat.title}</h4>
+                    <p>${stat.text}</p>
+                </div>
+            `,
+					)
+					.join("");
+
+				const stackContainer =
+					document.getElementById("stack-container");
+				stackContainer.innerHTML = portfolioData.stack
+					.map(
+						(tech) => `
+                <div class="tech-item">
+                    <i class="${tech.icon}" style="${tech.color ? "color:" + tech.color : ""}"></i>
+                    <span class="tech-name">${tech.name}</span>
+                </div>
+            `,
+					)
+					.join("");
+
+				const projectsContainer =
+					document.getElementById("projects-container");
+				projectsContainer.innerHTML = portfolioData.projects
+					.map(
+						(project) => `
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="${project.icon}"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+                        </div>
+                        <h3>${project.title}</h3>
+                        <p>${project.description}</p>
+                        <div class="project-links">
+                            ${project.links
+								.map(
+									(link) => `
+                                <a href="${link.url}" target="_blank">
+                                    ${link.text} <i class="${link.icon}"></i>
+                                </a>
+                            `,
+								)
+								.join("")}
+                        </div>
+                    </div>
+                </div>
+            `,
+					)
+					.join("");
+
+				const socialContainer = document.getElementById(
+					"social-links-container",
+				);
+				socialContainer.innerHTML = portfolioData.contact.social
+					.map(
+						(social) => `
+                <a href="${social.url}" target="_blank" title="${social.name}">
+                    <i class="${social.icon}"></i>
+                </a>
+            `,
+					)
+					.join("");
+
+				document.getElementById("footer-copy").innerText =
+					portfolioData.contact.copyright;
+			}
+
+			document.addEventListener("DOMContentLoaded", () => {
+				renderPortfolio();
+
+				const sections = document.querySelectorAll("section, footer");
+				const navLinks = document.querySelectorAll(".nav-links a");
+
+				const observerOptions = { threshold: 0.2 };
+
+				const observer = new IntersectionObserver((entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							const id = entry.target.getAttribute("id");
+							navLinks.forEach((link) => {
+								link.classList.remove("active");
+								if (link.getAttribute("href") === `#${id}`)
+									link.classList.add("active");
+							});
+
+							const revealContent =
+								entry.target.querySelector(".reveal");
+							if (revealContent) {
+								revealContent.classList.add("active");
+							}
+						}
+					});
+				}, observerOptions);
+
+				sections.forEach((section) => observer.observe(section));
+
+				document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+					anchor.addEventListener("click", function (e) {
+						e.preventDefault();
+						const targetId = this.getAttribute("href");
+						if (targetId === "#") return;
+
+						const targetElement = document.querySelector(targetId);
+						if (targetElement) {
+							targetElement.scrollIntoView({
+								behavior: "smooth",
+							});
+						}
+					});
+				});
+			});
+		</script>
+	</body>
+</html>
